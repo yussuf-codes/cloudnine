@@ -1,3 +1,7 @@
+data "aws_ssm_parameter" "ubuntu" {
+  name = "/aws/service/canonical/ubuntu/server/26.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
+}
+
 resource "aws_vpc" "main_vpc" {
   cidr_block = var.vpc_cidr
 
@@ -128,11 +132,12 @@ resource "aws_security_group" "backend_sg" {
 }
 
 resource "aws_instance" "backend_server" {
-  ami                         = var.ami_id
+  ami                         = data.aws_ssm_parameter.ubuntu
   instance_type               = var.instance_type
   associate_public_ip_address = false
   subnet_id                   = aws_subnet.main_private_subnet.id
   vpc_security_group_ids      = [aws_security_group.backend_sg.id]
+  user_data_replace_on_change = true
 
   metadata_options {
     http_endpoint = "enabled"
@@ -149,14 +154,20 @@ resource "aws_instance" "backend_server" {
     encrypted             = false
     delete_on_termination = true
   }
+
+  depends_on = [
+    aws_route.private_nat_route,
+    aws_route_table_association.main_private_subnet_rt_assn,
+  ]
 }
 
 resource "aws_instance" "frontend_server" {
-  ami                         = var.ami_id
+  ami                         = data.aws_ssm_parameter.ubuntu
   instance_type               = var.instance_type
   associate_public_ip_address = true
   subnet_id                   = aws_subnet.main_public_subnet.id
   vpc_security_group_ids      = [aws_security_group.frontend_sg.id]
+  user_data_replace_on_change = true
 
   tags = { Name = "${var.project_name}-frontend-server" }
 
