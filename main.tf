@@ -17,8 +17,8 @@ resource "aws_internet_gateway" "main_igw" {
 resource "aws_subnet" "main_public_subnet" {
   vpc_id                  = aws_vpc.main_vpc.id
   cidr_block              = var.public_subnet_cidr
-  map_public_ip_on_launch = true
   availability_zone       = var.availability_zone
+  map_public_ip_on_launch = true
 
   tags = { Name = "${var.project_name}-main-public-subnet" }
 }
@@ -38,8 +38,8 @@ resource "aws_route_table" "main_public_rt" {
 }
 
 resource "aws_route" "internet_route" {
-  gateway_id             = aws_internet_gateway.main_igw.id
   destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.main_igw.id
   route_table_id         = aws_route_table.main_public_rt.id
 }
 
@@ -51,9 +51,7 @@ resource "aws_route_table_association" "main_public_subnet_rt_assn" {
 resource "aws_eip" "nat_eip" {
   domain = "vpc"
 
-  tags = {
-    Name = "${var.project_name}-nat-eip"
-  }
+  tags = { Name = "${var.project_name}-nat-eip" }
 }
 
 resource "aws_nat_gateway" "nat_gateway" {
@@ -73,8 +71,8 @@ resource "aws_route_table" "main_private_rt" {
 }
 
 resource "aws_route" "private_nat_route" {
-  route_table_id         = aws_route_table.main_private_rt.id
   destination_cidr_block = "0.0.0.0/0"
+  route_table_id         = aws_route_table.main_private_rt.id
   nat_gateway_id         = aws_nat_gateway.nat_gateway.id
 }
 
