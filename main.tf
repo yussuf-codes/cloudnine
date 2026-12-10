@@ -130,7 +130,7 @@ resource "aws_security_group" "backend_sg" {
 }
 
 resource "aws_instance" "backend_server" {
-  ami                         = data.aws_ssm_parameter.ubuntu
+  ami                         = data.aws_ssm_parameter.ubuntu.value
   instance_type               = var.instance_type
   associate_public_ip_address = false
   subnet_id                   = aws_subnet.main_private_subnet.id
@@ -160,7 +160,7 @@ resource "aws_instance" "backend_server" {
 }
 
 resource "aws_instance" "frontend_server" {
-  ami                         = data.aws_ssm_parameter.ubuntu
+  ami                         = data.aws_ssm_parameter.ubuntu.value
   instance_type               = var.instance_type
   associate_public_ip_address = true
   subnet_id                   = aws_subnet.main_public_subnet.id
