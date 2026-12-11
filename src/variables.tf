@@ -17,7 +17,7 @@ variable "vpc_cidr" {
 }
 
 variable "public_subnets_cidr" {
-  description = "IPv4 CIDR block for the public subnet."
+  description = "IPv4 CIDR block for the public subnets."
   type        = map(string)
   default = {
     "us-east-1a" = "10.0.1.0/24"
@@ -26,7 +26,7 @@ variable "public_subnets_cidr" {
 }
 
 variable "private_subnets_cidr" {
-  description = "IPv4 CIDR block for the public subnet."
+  description = "IPv4 CIDR block for the private subnets."
   type        = map(string)
   default = {
     "us-east-1a" = "10.0.3.0/24"
