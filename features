@@ -1,4 +1,0 @@
-Highly available architecture
-Load balancer
-Backend and database isolation with ssm access
-s3 terraform state tracking
