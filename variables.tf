@@ -1,12 +1,7 @@
 variable "aws_region" {
   description = "AWS region in which to create all resources."
   type        = string
-  default     = "us-west-1"
-}
-
-variable "availability_zone" {
-  type    = string
-  default = "us-west-1a"
+  default     = "us-east-1"
 }
 
 variable "project_name" {
@@ -21,22 +16,22 @@ variable "vpc_cidr" {
   default     = "10.0.0.0/16"
 }
 
-variable "public_subnet_cidr" {
+variable "public_subnets_cidr" {
   description = "IPv4 CIDR block for the public subnet."
-  type        = string
-  default     = "10.0.1.0/24"
+  type        = map(string)
+  default = {
+    "us-east-1a" = "10.0.1.0/24"
+    "us-east-1b" = "10.0.2.0/24"
+  }
 }
 
-variable "private_subnet_cidr" {
+variable "private_subnets_cidr" {
   description = "IPv4 CIDR block for the public subnet."
-  type        = string
-  default     = "10.0.3.0/24"
-}
-
-variable "ami_id" {
-  description = "Ubuntu AMI ID available in the selected AWS region."
-  type        = string
-  default     = "ami-0c2a4aafc35b7f4e1"
+  type        = map(string)
+  default = {
+    "us-east-1a" = "10.0.3.0/24"
+    "us-east-1b" = "10.0.4.0/24"
+  }
 }
 
 variable "instance_type" {

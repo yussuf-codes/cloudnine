@@ -15,20 +15,24 @@ resource "aws_internet_gateway" "main_igw" {
 }
 
 resource "aws_subnet" "main_public_subnet" {
+  for_each = var.public_subnets_cidr
+
   vpc_id                  = aws_vpc.main_vpc.id
-  cidr_block              = var.public_subnet_cidr
-  availability_zone       = var.availability_zone
+  cidr_block              = each.value
+  availability_zone       = each.key
   map_public_ip_on_launch = true
 
-  tags = { Name = "${var.project_name}-main-public-subnet" }
+  tags = { Name = "${var.project_name}-main-public-subnet-${each.key}" }
 }
 
 resource "aws_subnet" "main_private_subnet" {
-  vpc_id            = aws_vpc.main_vpc.id
-  cidr_block        = var.private_subnet_cidr
-  availability_zone = var.availability_zone
+  for_each = var.private_subnets_cidr
 
-  tags = { Name = "${var.project_name}-main-private-subnet" }
+  vpc_id            = aws_vpc.main_vpc.id
+  cidr_block        = each.value
+  availability_zone = each.key
+
+  tags = { Name = "${var.project_name}-main-private-subnet-${each.key}" }
 }
 
 resource "aws_route_table" "main_public_rt" {

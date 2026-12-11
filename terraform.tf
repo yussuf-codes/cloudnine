@@ -9,9 +9,9 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "california-terraform-resources-state"
+    bucket       = "us-east-1-terraform-resources-state"
     key          = "dev/terraform.tfstate"
-    region       = "us-west-1"
+    region       = "us-east-1"
     use_lockfile = true
   }
 }
