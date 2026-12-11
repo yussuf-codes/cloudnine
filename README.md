@@ -86,8 +86,8 @@ Backends have no public IP. Their route table sends `0.0.0.0/0` to the **NAT Gat
 
 ```bash
 # 1. Clone
-git clone https://github.com/yussuf-codes/<repo-name>.git
-cd <repo-name>/src
+git clone https://github.com/yussuf-codes/cloudnine.git
+cd cloudnine/src
 
 # 2. Point the backend at your own state bucket (terraform.tf), then:
 terraform init
